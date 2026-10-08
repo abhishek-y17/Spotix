@@ -88,3 +88,5 @@ scripts/.demo-ids.json
 KEYS_TO_CREATE.md
 git-track.md
 docs/spotix-git-cleanup-prompt.md
+
+NEW_SUPABASE.env
