@@ -1,0 +1,37 @@
+#!/bin/sh
+# Aborts a push if any commit about to be pushed credits Claude / Anthropic
+# in its message, author or committer.
+
+zero=0000000000000000000000000000000000000000
+msg_pat='co-authored-by:.*(claude|anthropic)|anthropic\.com|claude-session:|generated with claude code'
+id_pat='claude|anthropic'
+bad=0
+
+while read -r local_ref local_sha remote_ref remote_sha; do
+  # Branch/tag deletion: nothing to check.
+  [ "$local_sha" = "$zero" ] && continue
+
+  if [ "$remote_sha" = "$zero" ] || ! git cat-file -e "$remote_sha^{commit}" 2>/dev/null; then
+    commits=$(git rev-list "$local_sha")
+  else
+    commits=$(git rev-list "$remote_sha..$local_sha")
+  fi
+
+  for c in $commits; do
+    if git log -1 --format='%B' "$c" | grep -iEq "$msg_pat"; then
+      echo "pre-push: BLOCKED - commit $c message credits Claude/Anthropic ($local_ref)." >&2
+      bad=1
+    fi
+    if git log -1 --format='%an <%ae>%n%cn <%ce>' "$c" | grep -iEq "$id_pat"; then
+      echo "pre-push: BLOCKED - commit $c has Claude/Anthropic as author or committer ($local_ref)." >&2
+      bad=1
+    fi
+  done
+done
+
+if [ "$bad" -ne 0 ]; then
+  echo "pre-push: push aborted." >&2
+  exit 1
+fi
+
+exit 0

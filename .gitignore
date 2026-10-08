@@ -1,0 +1,90 @@
+# Java / Spring Boot
+target/
+*.class
+*.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Node / Next.js
+node_modules/
+.next/
+out/
+dist/
+
+# Python / FastAPI
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+*.egg-info/
+
+# ML artifacts (don't commit big model files / datasets)
+*.pt
+*.pth
+*.h5
+*.onnx
+datasets/
+
+# Env & secrets
+.env
+.env.*
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# Claude Code local config
+.claude/
+
+# docs/: markdown is tracked; other files in docs/ stay local
+docs/*
+!docs/*.md
+
+# Locally stored report photos (Phase 1.3 dev storage)
+backend/uploads/
+
+# Seed admin account credentials (Phase 7) — generated locally, never committed
+backend/admin-credentials.txt
+
+# Local dev/test account credentials (admin + e2e tester) — never committed
+CREDENTIALS.md
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+username.md
+#photos for mock data
+seed-photos-data
+
+# --- Cleanup 2026-08-28: intentional-history rules ---
+# Markdown is tracked except the local-only files listed here
+AGENTS.md
+CLAUDE.md
+AI_DEVELOPMENT_LOG.md
+COMPETITION.md
+CODEX_TASKS.md
+backend/HELP.md
+!README.md
+!**/README.md
+# AI-tool / assistant working files
+AGENTS.md
+CLAUDE.md
+CODEX_TASKS.md
+# Accidentally committed Maven distribution download
+.mvn-home/
+backend/.mvn-home/
+# Data files never published
+*.geojson
+scripts/.demo-ids.json
+# Tooling scaffolding, not part of the app
+.github/modernize/
+
+# Local-only notes / credentials checklists (approved to stay out of git)
+KEYS_TO_CREATE.md
+git-track.md
+docs/spotix-git-cleanup-prompt.md

@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: spotix-db
+    environment:
+      POSTGRES_DB: ugis
+      POSTGRES_USER: ugis
+      POSTGRES_PASSWORD: ugis
+    ports:
+      - "5433:5432"
+    volumes:
+      - spotix-db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ugis -d ugis"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  spotix-db-data:

@@ -1,0 +1,33 @@
+name: keep-warm
+
+# Render's free instances spin down after ~15 min idle, and a cold Spring Boot
+# JVM boot on 0.1 CPU is ~15-30s — which is exactly the "map took 15 seconds"
+# symptom. Pinging the health endpoints every ~10 min keeps both services warm
+# so real requests land on an already-running instance.
+#
+# GitHub's scheduled runners can be delayed or skipped under load, so this is
+# best-effort. For hard guarantees use an external monitor (UptimeRobot,
+# cron-job.org) on the same two URLs, or Render's paid tier (no spin-down).
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping backend and ml-service
+        run: |
+          set -u
+          for url in \
+            "https://spotix-backend-wnzv.onrender.com/api/health" \
+            "https://spotix-ml.onrender.com/health"; do
+            code=$(curl -s -o /dev/null -w '%{http_code}' --max-time 60 --retry 2 "$url" || echo "000")
+            echo "$url -> $code"
+            case "$code" in
+              2*|3*) ;;
+              *) echo "::warning::$url returned $code" ;;
+            esac
+          done

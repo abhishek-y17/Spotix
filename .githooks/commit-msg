@@ -1,0 +1,15 @@
+#!/bin/sh
+# Rejects any commit message that credits Claude / Anthropic.
+# Rule: Claude must never be author, committer or co-author, and no
+# "Co-Authored-By", "Claude-Session" or "Generated with Claude Code" lines.
+
+msg_file="$1"
+
+if grep -iEq 'co-authored-by:.*(claude|anthropic)|anthropic\.com|claude-session:|generated with claude code' "$msg_file"; then
+  echo "commit-msg: BLOCKED - message credits Claude/Anthropic." >&2
+  echo "Remove any Co-Authored-By / Claude-Session / 'Generated with Claude Code' lines." >&2
+  grep -inE 'co-authored-by:.*(claude|anthropic)|anthropic\.com|claude-session:|generated with claude code' "$msg_file" >&2
+  exit 1
+fi
+
+exit 0
