@@ -1,0 +1,32 @@
+# Local, offline copy of the Spotix database (PostgreSQL 17 + PostGIS).
+# Separate from docker-compose.yml on purpose (own project name, container and
+# volume), so it never touches the older "db" service or its data.
+#
+#   docker compose --env-file docker/.env.local -f docker-compose.local.yml up -d --wait
+#
+# Credentials come from docker/.env.local (gitignored). See docs/LOCAL_DOCKER.md.
+name: spotix-local
+
+services:
+  db-local:
+    image: postgis/postgis:17-3.5
+    container_name: spotix-db-local
+    environment:
+      POSTGRES_DB: ${LOCAL_DB_NAME:-spotix}
+      POSTGRES_USER: ${LOCAL_DB_USER:-spotix}
+      POSTGRES_PASSWORD: ${LOCAL_DB_PASSWORD:?set LOCAL_DB_PASSWORD in docker/.env.local}
+    ports:
+      # Loopback only: reachable from this computer, not from the network.
+      - "127.0.0.1:${LOCAL_DB_PORT:-5433}:5432"
+    volumes:
+      - spotix-local-db-data:/var/lib/postgresql/data
+    healthcheck:
+      # -h 127.0.0.1 forces TCP, which only works once the real server is up
+      # (not during the image's temporary init server).
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+volumes:
+  spotix-local-db-data:

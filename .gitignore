@@ -90,3 +90,8 @@ git-track.md
 docs/spotix-git-cleanup-prompt.md
 
 NEW_SUPABASE.env
+
+# Local Docker Postgres: seed dumps (contain auth password hashes) and credentials
+docker/seed/
+docker/.env.local
+!docker/.env.local.example
