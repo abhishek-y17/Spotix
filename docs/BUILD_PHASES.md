@@ -1,4 +1,9 @@
-# Spotix — Build Phases (Codex work log)
+# Spotix — Build phases (August 2026)
+
+> **Historical record.** The work log from the first build. Its phase list and
+> "out of scope" notes are no longer the plan. For the current state see the
+> [roadmap](roadmap.md) and the [technical reference](TECHNICAL_REFERENCE.md).
+
 
 How Codex should use this file:
 - Do ONLY the phase marked "> CURRENT" below.

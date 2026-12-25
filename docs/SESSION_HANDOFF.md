@@ -1,4 +1,9 @@
-# UGIS-M³ — Session Handoff
+# Spotix — Session handoff (August 2026)
+
+> **Historical record.** Working notes from the first build. "UGIS-M³" was the
+> project's first codename. For the current state see the
+> [roadmap](roadmap.md) and the [technical reference](TECHNICAL_REFERENCE.md).
+
 
 Paste (or adapt) this at the start of a new coding session. Fill in `HEAD` and "Today's task" before running.
 
@@ -7,7 +12,7 @@ Paste (or adapt) this at the start of a new coding session. Fill in `HEAD` and "
 Continuing work on **UGIS-M³**, a citizen civic-issue reporting platform for Bengaluru / Greater Bengaluru Authority (GBA).
 
 **Project root:** `C:\PROJECTS\spotix` (monorepo: `backend/` Spring Boot, `frontend/` Next.js, `ml-service/` FastAPI OpenAI classifier, `docs/`).
-**Stack:** Java 21 / Spring Boot � PostgreSQL + PostGIS (via Docker) � Next.js 16 / React 19 / Tailwind / MapLibre � Supabase Auth (asymmetric JWT) � local disk photo storage for dev � FastAPI OpenAI classifier.
+**Stack:** Java 21 / Spring Boot · PostgreSQL + PostGIS (via Docker) · Next.js 16 / React 19 / Tailwind / MapLibre · Supabase Auth (asymmetric JWT) · local disk photo storage for dev · FastAPI OpenAI classifier.
 **HEAD:** `<fill in — git rev-parse --short HEAD>` on `main`. **Confirm clean + pushed before starting.**
 
 ## FIRST — read these, in this order (they are the source of truth, not this file)

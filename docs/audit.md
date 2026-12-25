@@ -1,4 +1,8 @@
-Spotix audit fixes: theme-toggle lag, missing page metadata, backend N+1s
+# Spotix — Code audit (August 2026)
+
+> **Historical record.** Findings and proposed fixes from one review pass. For the current state see the
+> [roadmap](roadmap.md) and the [technical reference](TECHNICAL_REFERENCE.md).
+
 Context
 You asked for a pass through the important code to find anything not properly connected between pages, plus optimization opportunities, plus a specific bug: the dark/light toggle feels like it takes ~100-200ms to actually switch, as if something is running.
 

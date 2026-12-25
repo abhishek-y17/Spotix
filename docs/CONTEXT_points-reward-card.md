@@ -1,5 +1,9 @@
 # Context — Post-submit reward card (Task 5)
 
+> **Historical record.** Notes for a feature that has shipped. For the current state see the
+> [roadmap](roadmap.md) and the [technical reference](TECHNICAL_REFERENCE.md).
+
+
 Read this before editing. It captures the real contracts so you don't re-explore.
 
 ## Submit flow

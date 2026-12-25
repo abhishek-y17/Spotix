@@ -1,4 +1,9 @@
-# UGIS-M³ — Authentication & Identity Design (Phase 7, v1)
+# Spotix — Authentication and identity design (v1)
+
+> **Historical record.** The approved design, since built. Email with password and
+> Google sign-in are live; phone and OTP login is not. For the current state see the
+> [roadmap](roadmap.md) and the [technical reference](TECHNICAL_REFERENCE.md).
+
 
 **Status:** Design spec — approved decisions, ready to build. Log as decisions D-71+ in PROCESS.md.
 **Service:** Supabase Auth (chosen to consolidate with the planned Supabase Postgres — auth users and app data live in one database, linked by foreign key).

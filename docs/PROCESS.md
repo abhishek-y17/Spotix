@@ -1,12 +1,14 @@
-# UGIS — Build Process & Decision Log
+# Spotix — Build process and decision log
 
 Running record of **what was built, in what order, and why**. The roadmap
 ([roadmap.md](roadmap.md)) says *what* to build; this file says *what we actually
 did and the reasoning behind each choice* — including the things that went
 wrong, because those are usually the most useful part when scaling or onboarding.
 
-> Both this file and `roadmap.md` are gitignored — they live on disk only.
-> Anything a contributor strictly needs belongs in the tracked `README.md`.
+> **How to read this file.** Entries record what was true when they were written,
+> mostly in August 2026, and are kept for the reasoning. "UGIS" was the project's
+> first codename. For what is live now see [roadmap.md](roadmap.md), and for how it
+> works see [TECHNICAL_REFERENCE.md](TECHNICAL_REFERENCE.md).
 
 ---
 
@@ -42,8 +44,8 @@ Against [roadmap.md](roadmap.md). "Partial" always says what is missing.
 | **2.2** — heatmap | ✅ **done** | density layer, zoom-aware |
 | **2.3** — wards | ✅ **done** | 369 GBA wards loaded (axis-corrected), `ST_Contains` routing, zone + ward overlays. **2.3.5** (2026-08-19): `GET /api/complaints` takes `wardId` / `zoneKey`, ward winning if both are given |
 | **2.4** — hotspots | **partial** | DBSCAN endpoint live and tested; **overlay withdrawn** (D-45), nothing renders it |
-| **3** - OpenAI photo classification | **planned / current focus** | `ml-service/` uses the OpenAI API to classify civic issue photos and return structured report fields. This is the Spotix AI layer; separate CV model training is not part of this project. |
-| **5** - community cleanup | **partial (v1 shipped 2026-08-18)** | accept -> proof -> admin verify -> resolve all work; `ISSUE_RESOLVED`/`OWN_REPORT_RESOLVED` are live. Built on the track page; individual owner only, with optional formal participant accounts handled separately if adopted. |
+| **3** - OpenAI photo classification | **done** | `ml-service/` uses the OpenAI API to classify civic issue photos and return structured report fields. This is the Spotix AI layer; separate CV model training is not part of this project. |
+| **5** - community cleanup | **partial (v1 shipped 2026-08-18)** | accept -> proof -> admin verify -> resolve all work; `ISSUE_RESOLVED`/`OWN_REPORT_RESOLVED` are live. Built on the track page; participant accounts were added afterwards (`V8`): each approved participant earns `ISSUE_RESOLVED`. |
 | **6.1** — points ledger | ✅ **done** | `V3__points_ledger.sql`; append-only, signed points, one-award-per-report partial unique index |
 | **6.2** — Redis sorted sets | **skipped, deliberately** | rankings are SQL aggregates over the ledger. See D-56 — this is a decision, not a gap |
 | **6.3** - award on events | **done** | `REPORT_SUBMITTED` (+10) on report; `ISSUE_RESOLVED` (+30) and `OWN_REPORT_RESOLVED` (+5) on admin cleanup verification. `CLEANUP_ACCEPTED` remains dormant by design. |

@@ -1,5 +1,9 @@
 # Bugs and fixes — real-device testing round (2026-08-22)
 
+> **Historical record.** Fixes made in August 2026. For the current state see the
+> [roadmap](roadmap.md) and the [technical reference](TECHNICAL_REFERENCE.md).
+
+
 Five issues reported from testing on a real phone against the running app. All fixes are
 backend-enforced where the report asked for backend enforcement (item 5) — not just hidden in
 the UI. No `TRUNCATE` was used anywhere; the one data cleanup below is a single targeted
@@ -14,8 +18,7 @@ explicit id.
 
 ## 1. Participant count bug
 
-**Symptom:** entering 5 names in the cleanup proof form ("abhishek y, vikram, vikas gowda,
-bindu, saqib") still displayed "1 participant".
+**Symptom:** entering 5 names in the cleanup proof form (five comma-separated names) still displayed "1 participant".
 
 **Root cause:** `participant_count` was a separate client-supplied number, entered in its own
 input field next to the names field. The two had no relationship to each other — the count
@@ -146,7 +149,7 @@ touched at all; it remains RESOLVED, exactly as it genuinely was cleaned.
   pre-existing tests (`LeaderboardQueryIntegrationTest.ranksByTotalPointsAndComputesTier`,
   `.tiedScoresShareARank`) needed a fix unrelated to correctness of the change above: they
   asserted on absolute board positions (`entries().get(0)`/`get(1)`), which broke once the real
-  account `abhisheky1705@gmail.com` accumulated enough real points (25) to land between the
+  citizen account accumulated enough real points (25) to land between the
   tests' synthetic rows on the real database these tests run against. Fixed by looking entries
   up by name (`entryFor`, already used elsewhere in the same file) and asserting relative rank
   ordering instead of positional indices — matches the pattern this test class already uses for

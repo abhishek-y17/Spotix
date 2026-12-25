@@ -1,4 +1,8 @@
-# UI Redesign — Spec for Codex
+# Spotix — UI redesign spec (August 2026)
+
+> **Historical record.** The brief for the August 2026 redesign. For the current state see the
+> [roadmap](roadmap.md) and the [technical reference](TECHNICAL_REFERENCE.md).
+
 
 Read this before editing. It is self-contained: the audit that justifies each
 change, the creative decisions already made (not yours to re-litigate), and

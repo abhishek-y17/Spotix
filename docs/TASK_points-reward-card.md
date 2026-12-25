@@ -1,5 +1,9 @@
 # Task — Post-submit reward card (work spec)
 
+> **Historical record.** The spec for a feature that has shipped. For the current state see the
+> [roadmap](roadmap.md) and the [technical reference](TECHNICAL_REFERENCE.md).
+
+
 Follow docs/CONTEXT_points-reward-card.md. Goal: a rewarding, mobile-first
 confirmation on the submitted page showing points earned, updated total, and tier.
 
