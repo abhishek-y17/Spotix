@@ -40,6 +40,8 @@ datasets/
 # docs/: markdown is tracked; other files in docs/ stay local
 docs/*
 !docs/*.md
+# README screenshots
+!docs/images/
 
 # Locally stored report photos (Phase 1.3 dev storage)
 backend/uploads/
