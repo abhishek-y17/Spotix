@@ -16,36 +16,41 @@ const STAGES: { title: string; status: Status; items: string[] }[] = [
     title: "Live today",
     status: "live",
     items: [
-      "Photo report with one-tap “Fill with AI” (OpenAI vision drafts the whole complaint)",
-      "Live city map of reports, with clustering",
-      "Geo-tagging and automatic ward routing",
+      "Photo report with one-tap “Fill with AI” (the OpenAI API drafts it, you review it)",
+      "Live city map of reports, with clustering, a heatmap, and ward outlines",
+      "Location by GPS or map pin, with automatic ward matching",
       "Tracking codes (BLR-XXXXXX) from report to resolution",
-      "Points, tiers, and ward/zone/city leaderboards",
-      "Citizen-led cleanups with geo-verified proof and admin review",
-      "Hotspot detection (DBSCAN) with community-bin recommendations",
-      "A synthetic Bengaluru dataset covering all issue types",
+      "Points, tiers, and city, zone, and ward leaderboards",
+      "Citizen-led cleanups: team up by username, upload photo proof, get it reviewed",
+      "Hotspot detection (DBSCAN) with a suggested infrastructure fix",
+      "Accounts with email or Google, and a separate admin role",
     ],
   },
   {
     title: "Next",
     status: "next",
     items: [
+      "Object storage for uploaded photos",
+      "A location check on cleanup proof",
+      "An offline report queue for poor connections",
       "Push notifications on status changes",
-      "Integration hooks for real municipal complaint systems",
-      "A richer admin review queue for cleanup proofs",
-      "Verified-volunteer badges and cleanup scheduling",
-      "In-app coordination for street-level cleanup crews",
+      "A measured accuracy score for the photo classifier",
+      "A Kannada interface",
+      "A richer admin review queue for cleanup proof",
+      "Verified-volunteer badges and in-app coordination for cleanup crews",
     ],
   },
   {
     title: "Later",
     status: "later",
     items: [
-      "Multi-city rollout on the existing data model",
-      "An analytics dashboard for authorities (where issues concentrate, where infrastructure should change)",
-      "A quick-commerce tie-up delivering cleanup equipment (gloves, bags, basic sanitary gear) to volunteers who accept a cleanup",
-      "An infrastructure-recommendation engine ranking civic-works suggestions from clustered reports",
-      "Open civic-data exports and municipal work-order integration",
+      "More cities, once the Bengaluru-specific rules are configurable",
+      "Integration with municipal complaint and work-order systems",
+      "An analytics dashboard for civic bodies",
+      "Ranked infrastructure recommendations from clustered reports",
+      "Open civic-data exports",
+      "Cleanup kits for volunteers, through a delivery partner",
+      "Phone and OTP login",
     ],
   },
 ];
@@ -70,7 +75,7 @@ export default function RoadmapPage() {
         <SectionHeading
           eyebrow="What's live, what's next"
           title="From a working demo to city-scale action"
-          description="Everything under 'Live today' runs end-to-end right now on synthetic data. Everything after it is where Spotix goes next."
+          description="Everything under 'Live today' runs end-to-end on demo data. Everything after it is planned, not built."
         />
       </Reveal>
 

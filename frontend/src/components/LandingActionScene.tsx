@@ -85,7 +85,7 @@ export function LandingActionScene() {
             Watch one street report become coordinated action.
           </h2>
           <p className="mt-3 max-w-xl text-pretty text-sm leading-relaxed text-muted sm:text-base">
-            A report enters, gets mapped, moves through routing, and returns as
+            A report enters, gets mapped, is matched to its ward, and returns as
             a verified outcome citizens can trust.
           </p>
 

@@ -45,7 +45,7 @@ const STEPS = [
   {
     icon: <PinIcon />,
     title: "AI tags the spot",
-    body: "The issue is classified, pinned to the map, and routed with ward context.",
+    body: "The issue is classified, pinned to the map, and matched to its ward.",
   },
   {
     icon: <SearchIcon />,
@@ -91,7 +91,7 @@ const EXPLORE = [
     icon: <ArrowRightIcon />,
     title: "Roadmap",
     description:
-      "What is live for the demo today and what comes next for city-scale action.",
+      "What is live for the demo today and what comes next.",
     href: "/roadmap",
     cta: "See roadmap",
   },
@@ -185,7 +185,7 @@ export default function Home() {
         <SectionHeading
           eyebrow="Proof loop"
           title="One report can branch into real action"
-          description="The loop stays legible on a phone: report, classify, route, then either a citizen cleanup or civic crew action moves toward verification and resolution."
+          description="The loop stays legible on a phone: report, classify, match to a ward, then either a citizen cleanup or civic crew action moves toward verification and resolution."
         />
         <div className="relative mt-6 sm:mt-7">
           <div
@@ -237,8 +237,8 @@ export default function Home() {
           ))}
         </RevealGroup>
         <p className="mt-6 max-w-3xl text-sm leading-relaxed text-muted sm:text-base">
-          Built for the Bengaluru demo with synthetic data and open map context.
-          Spotix is an independent prototype, not a government service.
+          Built for Bengaluru, running on demo data and open maps. Spotix is an
+          independent open-source project, not a government service.
         </p>
       </Reveal>
 

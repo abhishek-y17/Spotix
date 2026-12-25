@@ -20,7 +20,7 @@ const SECTIONS: { heading: string; body: string }[] = [
   },
   {
     heading: "The Spotix loop",
-    body: "A report is classified, geo-tagged to its exact ward, mapped, and routed to the right municipal body with a tracking code. Then the part no one else does: a citizen can take the issue on themselves — accept a cleanup, rally their street, get it done, and upload geo-verified proof. The status moves all the way to “resolved,” and the citizen sees it happen.",
+    body: "A report is classified, matched to its ward, mapped, and given a tracking code. Then a citizen can take the issue on themselves: accept a cleanup, team up with neighbours, get it done, and upload photo proof for review. The status moves all the way to “resolved,” and the citizen sees it happen.",
   },
   {
     heading: "Why we gamified civic action",
@@ -32,7 +32,11 @@ const SECTIONS: { heading: string; body: string }[] = [
   },
   {
     heading: "How it’s built",
-    body: "Full-stack, mobile-first: Next.js web app, Spring Boot API, PostgreSQL + PostGIS, Supabase auth, MapLibre map, and a Python service calling an OpenAI vision model to read report photos. Built with Codex; classifier powered by an OpenAI vision model. Runs end-to-end on a synthetic Bengaluru dataset with a multi-city data model underneath.",
+    body: "Full-stack, mobile-first: Next.js web app, Spring Boot API, PostgreSQL + PostGIS, Supabase auth, MapLibre map, and a Python service that calls the OpenAI API to classify report photos. Built with Codex; classifier powered by an OpenAI vision model. Runs end-to-end on demo data for Bengaluru.",
+  },
+  {
+    heading: "Open source, for the long run",
+    body: "Spotix is open source under the MIT License. If the community maintains it, the same code could serve a neighbourhood group, then a city, then other cities, with open data that residents, researchers, and civic bodies can all use. Anyone can check how it works, translate it, or run their own copy.",
   },
 ];
 
@@ -65,9 +69,8 @@ export default function AboutPage() {
       </div>
 
       <p className="mt-8 max-w-3xl text-sm leading-relaxed text-muted">
-        Spotix is an independent prototype built for a demo — not a government
-        service. But the loop it proves is real: civic action that finally
-        sticks.
+        Spotix is an independent open-source project, not a government service. It
+        runs on demo data today. The goal is civic action that finally sticks.
       </p>
     </div>
   );

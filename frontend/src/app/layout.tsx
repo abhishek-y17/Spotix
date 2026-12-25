@@ -130,9 +130,9 @@ export default function RootLayout({
                 starting with Bengaluru. Built with OpenStreetMap data.
               </p>
               <p className="mt-1.5">
-                Independent hackathon prototype — not affiliated with or
-                endorsed by any government body. All data is synthetic, for
-                demonstration.
+                Independent open-source project — not affiliated with or
+                endorsed by any government body. Reports and people shown are
+                demo data.
               </p>
             </div>
           </footer>
