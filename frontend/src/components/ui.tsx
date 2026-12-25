@@ -31,14 +31,16 @@ export function Reveal({
   eager?: boolean;
 }) {
   const { fadeInUp } = useMotionVariants();
+  const reduce = useReducedMotion();
   const Component =
     as === "section" ? motion.section : as === "header" ? motion.header : motion.div;
 
   return (
     <Component
       variants={fadeInUp}
-      initial={eager ? "show" : "hidden"}
-      whileInView="show"
+      initial={eager || reduce ? "show" : "hidden"}
+      animate={reduce ? "show" : undefined}
+      whileInView={reduce ? undefined : "show"}
       viewport={{ once: true, margin: "-80px" }}
       className={className}
     >
