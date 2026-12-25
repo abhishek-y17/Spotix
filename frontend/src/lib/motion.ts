@@ -10,7 +10,7 @@ export function useMotionVariants(): {
 
   return {
     fadeInUp: reduce
-      ? { hidden: {}, show: {} }
+      ? { hidden: { opacity: 1, y: 0 }, show: { opacity: 1, y: 0 } }
       : {
           hidden: { opacity: 0, y: 14 },
           show: {
