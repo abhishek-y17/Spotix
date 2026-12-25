@@ -1,69 +1,57 @@
-# Spotix Roadmap
+# Spotix roadmap
 
-Spotix is a Bengaluru civic-issue reporting prototype for the Build What Moves
-India hackathon. The product scope is the citizen loop: report an issue, use
-OpenAI-assisted classification to prefill the complaint, track progress, see it
-on the map, and reward participation through points.
+This is the single source for what Spotix does today and what is planned. The
+in-app roadmap page (`frontend/src/app/roadmap/page.tsx`) carries the same three
+lists. The reasoning behind them is in the [vision](visionAndRoadmap.md).
 
-## Live / Completed
+## Live today
 
-- Monorepo structure: `backend/`, `frontend/`, `ml-service/`, `scripts/`, and
-  `docs/`.
-- Spring Boot backend with Flyway-managed PostgreSQL/PostGIS schema.
-- Core complaint APIs: create, track by code, list, stats, GeoJSON, nearby, and
-  DBSCAN hotspot data.
-- Human-readable tracking IDs.
-- Photo pipeline: browser capture/gallery, upload, backend compression, local
-  storage, same-origin serving, and display.
-- Mobile-first Next.js report and tracking flows.
-- Location picker with GPS, map pin fallback, reverse geocoding, ward lookup,
-  and address fallback.
-- MapLibre map with typed issue pins, clustering, heatmap, ward overlays, and
-  zone overlays.
-- GBA ward loading and ward/zone attribution for reports.
-- Supabase Auth with email/password and Google login.
-- Backend JWT verification through Supabase JWKS and database-backed roles.
-- Cleanup v1: accept, planned time, proof photo, admin verify/reject, status
-  transitions, and points on verification.
-- Append-only points ledger with overall, zone, and ward leaderboards.
-- Profile activity for reports filed and cleanups owned.
-- PWA manifest and icons.
+Everything here runs end to end on demo data.
 
-## Current Hackathon Focus
+- Photo report with one-tap "Fill with AI": an OpenAI vision model, called
+  through the OpenAI API, drafts the report for the citizen to review.
+- City map of reports with clustering, a heatmap, and ward and zone outlines.
+- Location by GPS or map pin, with automatic ward matching.
+- Tracking codes (`BLR-XXXXXX`) from report to resolution.
+- Points, tiers, and city, zone and ward leaderboards.
+- Citizen-led cleanups: accept an issue, team up by username, upload photo proof,
+  and have an admin review it.
+- Hotspot detection (DBSCAN) with a suggested infrastructure fix.
+- Accounts with email and password or Google, and a separate admin role.
+- Installable on a phone from the browser.
 
-- OpenAI-powered photo classification in `ml-service`.
-- Same-origin frontend proxy to the ML service.
-- Report form automation from classification output.
-- Rewarding post-submit confirmation and leaderboard polish.
-- Demo hardening with deterministic fallback behavior when the OpenAI key is not
-  configured.
+## Next
 
-## Deferred / Optional
+- Object storage for uploaded photos, replacing local disk.
+- A location check on cleanup proof.
+- An offline report queue for poor connections.
+- Push notifications when a report's status changes.
+- A measured accuracy score for the photo classifier, from a labelled image set.
+- A Kannada interface.
+- A richer admin review queue for cleanup proof.
+- Verified-volunteer badges and in-app coordination for cleanup crews.
 
-- Phone/OTP login, if a paid SMS provider is added later.
-- Service worker and offline report queue.
-- Production object storage for uploaded photos.
-- Formal cleanup participant accounts and approval flow, if the username
-  participation plan is adopted.
+## Later
 
-## Out Of Scope
+These need partners, funding or a larger community.
 
-The following are not part of the Spotix plan:
+- More cities, once the Bengaluru-specific rules are configurable.
+- Integration with municipal complaint and work-order systems.
+- An analytics dashboard for civic bodies.
+- Ranked infrastructure recommendations from clustered reports.
+- Open civic-data exports.
+- Cleanup kits (gloves, bags, basic safety gear) for volunteers, through a
+  delivery partner.
+- Phone and OTP login, if an SMS provider can be funded.
 
-- Separate CV/ML training pipeline or fraud classifier.
-- Fake-report detection, genuine-report confirmation, or cleanup-proof
-  auto-verification.
-- Priority engine.
-- Officer contact management or real municipal/government routing.
-- Auto-forwarding reports to government or ward officers.
-- Full admin complaint dashboard beyond the cleanup verification flow.
-- Certificate or shareable achievement-card generation.
-- National rollout/data onboarding.
-- Quick-commerce safety-kit tie-up.
+## Not planned
 
-## Working Rule
+- Sending reports to a government body without a formal agreement.
+- Letting AI submit, reject or resolve a report without a person deciding.
+- Training a separate computer-vision model in place of the OpenAI API.
+- Collecting Aadhaar, PAN or other government identity numbers.
 
-Keep building vertical slices that are demoable end to end. Do not present
-planned or out-of-scope items as built product functionality.
-<!-- redeploy trigger -->
-<!-- redeploy trigger 2 -->
+## Keeping this current
+
+When a feature ships, move it to **Live today** here and on the in-app page in the
+same pull request.
