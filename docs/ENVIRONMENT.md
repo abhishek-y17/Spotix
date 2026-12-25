@@ -2,20 +2,18 @@
 
 Every environment variable this project reads, what it's for, where its real
 value comes from, and whether it's safe to expose to a browser. No real
-values appear anywhere in this file — placeholders live in
-`backend/.env.example` and `frontend/.env.example`, both committed with
-blank values.
+values appear anywhere in this file — placeholders live in the
+`.env.example` file of `backend/`, `frontend/` and `ml-service/`.
 
-**Spring Boot does not auto-load a `.env` file.** `backend/.env` is a local
-reference only — its values reach the app only if you actually export them
-as real OS environment variables (or your process manager / container /
-platform sets them) before running `./mvnw spring-boot:run`. Every backend
+**The backend loads `backend/.env` when started from `backend/`**, through
+`spring.config.import` in `application.properties`. Real OS environment
+variables still win over the file. Every backend
 variable already has a safe local-dev default baked into
 `application.properties` via the `${VAR:default}` placeholder syntax, so a
 plain `./mvnw spring-boot:run` with nothing exported still boots.
 
-**Next.js does auto-load `.env.local`** (via `next dev` / `next build`) —
-that's the one difference between the two apps' env handling in this repo.
+**Next.js loads `frontend/.env.local`** (via `next dev` / `next build`), and
+**`ml-service` loads `backend/.env` and `ml-service/.env`**.
 
 ---
 
@@ -36,10 +34,19 @@ that's the one difference between the two apps' env handling in this repo.
 | Variable | Purpose | Source | Public or secret |
 |---|---|---|---|
 | `INTERNAL_API_URL` | Where the Next.js *server* reaches the Spring Boot API for its own server-to-server calls (SSR data fetching, the `/api` and `/uploads` rewrite proxy). | Your deployment; defaults to `http://localhost:8080`. | Not secret — never sent to the browser regardless (no `NEXT_PUBLIC_` prefix). |
+| `INTERNAL_ML_URL` | Where the Next.js *server* reaches `ml-service` for the `/ml` rewrite. | Defaults to `http://127.0.0.1:8000`. | Not secret — never sent to the browser. |
 | `NEXT_PUBLIC_API_BASE_URL` | Override for when the API is served from a different origin than the frontend. Leave blank in normal dev/deployment — the browser calls same-origin and `next.config.ts` proxies to `INTERNAL_API_URL`. | You choose it, only if needed. | Public (name says so) — not sensitive either way. |
 | `NEXT_PUBLIC_SUPABASE_URL` | Same project URL as the backend's `SUPABASE_URL`, read by the browser-side Supabase client. | Supabase dashboard → Project Settings → API → Project URL. | Public. |
 | `NEXT_PUBLIC_SUPABASE_ANON_KEY` | The `anon`/public API key — what lets the browser talk to Supabase Auth directly (sign up, log in, OAuth) under Supabase's own row-level-security rules. | Supabase dashboard → Project Settings → API → Project API keys → `anon` (sometimes shown as the "publishable" key). | **Public by Supabase's own design** — it's meant to ship in client bundles. It is not the `service_role` key and grants nothing beyond what Supabase's RLS policies allow. |
+| `NEXT_PUBLIC_DEMO_EMAIL`, `NEXT_PUBLIC_DEMO_PASSWORD` | Optional shared demo account, used only if the per-browser demo sign-up fails. | A throwaway account you create. | Public — use an account with no privileges. |
 | `DEV_ORIGINS` | Extra LAN/tunnel hostnames `next dev` should treat as allowed origins, beyond what it auto-detects from your network interfaces (see `next.config.ts`). | You choose it; only needed for a hostname the auto-detection can't see (e.g. a tunnel). | Not secret. |
+
+## Photo classifier (`ml-service/.env.example`)
+
+| Variable | Purpose | Source | Public or secret |
+|---|---|---|---|
+| `OPENAI_API_KEY` | Authenticates photo classification with the OpenAI API. Without it the service answers "manual review needed". | [OpenAI platform](https://platform.openai.com/api-keys) → API keys. | **Secret. `ml-service` only — never the frontend.** Usage is billed to this key. |
+| `OPENAI_MODEL` | The vision model to call. | You choose it; defaults to `gpt-5.4-nano`. | Not secret. |
 
 ## Local dev scripts (not read by either app at runtime)
 
